@@ -1,0 +1,57 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+
+class BankAccount {
+private:
+    std::string ownerName;
+    double balance;
+
+public:
+    // Constructor to initialize the account
+    BankAccount(std::string name, double initialBalance) {
+        ownerName = name;
+        balance = (initialBalance >= 0) ? initialBalance : 0.0;
+    }
+
+    // Method to deposit money
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            std::cout << "Deposited: $" << amount << "\n";
+        } else {
+            std::cout << "Invalid deposit amount.\n";
+        }
+    }
+
+    // Method to withdraw money
+    void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            std::cout << "Withdrew: $" << amount << "\n";
+        } else {
+            std::cout << "Insufficient funds or invalid amount.\n";
+        }
+    }
+
+    // Method to display account details
+    void displayInfo() const {
+        std::cout << std::fixed << std::setprecision(2);
+        std::cout << "\n--- Account Summary ---\n";
+        std::cout << "Owner:   " << ownerName << "\n";
+        std::cout << "Balance: $" << balance << "\n";
+        std::cout << "-----------------------\n\n";
+    }
+};
+
+int main() {
+    // Create an object of the BankAccount class
+    BankAccount myAccount("Alex", 500.00);
+
+    myAccount.displayInfo();
+    myAccount.deposit(150.50);
+    myAccount.withdraw(200.00);
+    myAccount.displayInfo();
+
+    return 0;
+}
